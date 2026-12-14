@@ -8,7 +8,7 @@ class Solution {
             int mid = low + ( high - low )/ 2 ;
 
             if( nums[mid] < nums[high]){
-                high = mid ;
+                high = mid  ;
             }
             else{
                 low = mid + 1 ;
