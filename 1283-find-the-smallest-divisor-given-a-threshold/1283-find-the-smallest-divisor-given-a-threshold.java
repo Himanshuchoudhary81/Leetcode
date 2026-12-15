@@ -1,28 +1,26 @@
 class Solution {
     public int smallestDivisor(int[] nums, int threshold) {
 
-
         int low = 1 ;
         int high = 0 ;
-        
-        
-        for( int num : nums){
+        int ans = -1 ;
+
+        for( int num : nums ){
             high = Math.max( num , high );
         }
-        int ans = -1 ;
+
         while( low <= high ){
             int mid = low + ( high - low )/2 ;
-            int sum = 0;
+            int sum = 0 ;
 
-            for(  int num : nums){
-                sum = sum + ( num + mid -1 )/ mid ;
+            for( int num : nums ){
+                sum = sum + ( num + mid - 1)/ mid ;
             }
-
-            if( sum <= threshold){
+            if( sum <= threshold ){
                 ans = mid ;
-                high = mid - 1 ;
+                high = mid - 1;
             }
-            else{
+            else {
                 low = mid + 1 ;
             }
         }
