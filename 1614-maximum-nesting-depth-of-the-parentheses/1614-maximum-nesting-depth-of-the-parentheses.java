@@ -1,19 +1,20 @@
 class Solution {
     public int maxDepth(String s) {
-        int n = s.length();
+        
+        int count = 0 ;
+        int max = 0 ;
+        for( int i = 0 ; i < s.length() ; i++ ){
 
-        int curr = 0;
-        int max = 0;
-        for(char ch : s.toCharArray()){
-            if(ch=='('){
-                // nesting starts
-                curr++;
-                max = Math.max(max, curr);
-            }else if(ch==')'){
-                // nesting ends
-                curr--;
+            if( s.charAt(i) == '('){
+                count ++ ;
+            }
+
+            max = Math.max( max , count );
+
+            if( s.charAt(i) == ')'){
+                count-- ;
             }
         }
-        return max;
+        return max ;
     }
 }
